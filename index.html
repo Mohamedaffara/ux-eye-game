@@ -237,6 +237,12 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .scr .mono{font-family:Consolas,monospace;font-size:12px;color:#55555C;text-align:left}
 .scr .trk{display:flex;gap:4px;width:100%}.scr .trk i{flex:1;height:5px;border-radius:3px;background:#E6E6E0}.scr .trk i.on{background:#1F8A4C}
 .scr .hid{display:none!important}
+.scr .prw{display:flex;flex-wrap:wrap;gap:5px}
+.scr .pr1{color:#fff;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:800;display:inline-block}
+.scr div.pr1{display:block;text-align:center;padding:7px}
+.scr .blk{animation:blk .6s steps(2) infinite}
+@keyframes blk{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.scr .blk{animation:none}}
 .cur{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:rgba(47,107,255,.3);border:2px solid #2F6BFF;transition:left .55s cubic-bezier(.3,.7,.3,1),top .55s cubic-bezier(.3,.7,.3,1),transform .2s,opacity .25s;pointer-events:none;z-index:6;opacity:0}
 .cur.tp{transform:scale(.6)}
 .mkn{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#D23A2E;color:#fff;font-size:10px;font-weight:800;font-style:normal;display:grid;place-items:center;z-index:5;pointer-events:none;box-shadow:0 0 0 2px #fff}
@@ -360,9 +366,9 @@ ar:{title:'عين الديزاينر',host:'الهوست',players:'اعرض لل
     p:['صح = من 5 لـ 15 نقطة','كل ما تجاوب أسرع، تاخد أكتر','غلط = \u2066−3\u2069','الفرق بيصغر كل مستوى']},
    {n:'من غير مسطرة',s:'طابق المقاسات بالعين',
     r:'هتشوف «الهدف» وجنبه نسختك. حرّك السلايدر لحد ما يبقوا زي بعض بالعين، ودوس «ثبّت».',
-    p:['5 تحديات','لحد 20 نقطة لكل واحد','كل ما تقرب، تاخد أكتر']},
+    p:['10 تحديات','لحد 20 نقطة لكل واحد','كل ما تقرب، تاخد أكتر']},
    {n:'جلسة اختبار',s:'اتفرج على المستخدم وصلّح الشاشة',
-    r:'6 مستخدمين هيجربوا أبلكيشن «لقمة» لتوصيل الأكل. اتفرج على كل واحد وهو بيحاول، شخّص المبدأ اللي اتكسر، حدد خطورة المشكلة، صلّح الشاشة، وشوفه بيجرب تاني.',
+    r:'9 مستخدمين هيجربوا أبلكيشن «لقمة» لتوصيل الأكل. اتفرج على كل واحد وهو بيحاول، شخّص المبدأ اللي اتكسر، حدد خطورة المشكلة، صلّح الشاشة، وشوفه بيجرب تاني.',
     p:['التشخيص الصح = 10','الخطورة الصح = 5 (القريبة = 2)','التصليح اللي ينجح = 10']}],
  steps:['الانضمام','الجولة 1','الجولة 2','الجولة 3'],
  nowJoin:'اللاعبين بيدخلوا',nowIntro:'شرح الجولة',nowPlay:'الجولة شغالة',nowRes:'نتيجة الجولة',nowOver:'النهاية',
@@ -378,7 +384,7 @@ ar:{title:'عين الديزاينر',host:'الهوست',players:'اعرض لل
  removed:'الهوست شالك من اللعبة. اكتب اسمك تاني لو ده غلط.',
  right:'صح! \u2066+{n}\u2069',wrongF:'غلط \u2066−3\u2069، العنصر المختلف كان المتعلّم بالأخضر',
  target:'الهدف',you:'إنت',lock:'ثبّت',acc:'دقتك',next:'التالي',finish:'خلّص',close:'قرّبت بفرق',
- K:{fs:'حجم الخط',lh:'المسافة بين السطور',r:'الركن الدائري',pad:'الـ Padding',hue:'اللون'},
+ K:{fs:'حجم الخط',lh:'المسافة بين السطور',r:'الركن الدائري',pad:'الـ Padding',hue:'اللون',ls:'المسافة بين الحروف',bw:'سُمك البوردر',gap:'المسافة بين العنصرين',op:'الشفافية',lt:'درجة الرمادي'},
  cause:'ليه حصلت المشكلة؟',fix:'أحسن حل؟',nextCase:'المستخدم اللي بعده',
  btnLbl:'متابعة',chipLbl:'تصميم',lorem:'التصميم الكويس بيبان سهل، بس وراه قرارات صغيرة كتير.',
  grade:'إجابة صح',noPts:'مفيش نقط',
@@ -393,9 +399,9 @@ en:{title:"Designer's Eye",host:'Host',players:'Show to team',both:'Control',min
     p:['Right = 5 to 15 pts','The faster you answer, the more you get','Wrong = −3','The difference shrinks every level']},
    {n:'No Ruler',s:'Match sizes by eye',
     r:'You see the target and your copy beside it. Move the slider until they look the same, then tap Lock.',
-    p:['5 challenges','Up to 20 pts each','The closer you get, the more you score']},
+    p:['10 challenges','Up to 20 pts each','The closer you get, the more you score']},
    {n:'Test Session',s:'Watch the user, then fix the screen',
-    r:'Six users try Loqma, a food delivery app. Watch each one struggle, diagnose the broken principle, rate the severity, fix the screen and watch them try again.',
+    r:'Nine users try Loqma, a food delivery app. Watch each one struggle, diagnose the broken principle, rate the severity, fix the screen and watch them try again.',
     p:['Right diagnosis = 10','Right severity = 5 (one off = 2)','A fix that works = 10']}],
  steps:['Join','Round 1','Round 2','Round 3'],
  nowJoin:'Players are joining',nowIntro:'Round rules',nowPlay:'Round in play',nowRes:'Round results',nowOver:'Game over',
@@ -411,7 +417,7 @@ en:{title:"Designer's Eye",host:'Host',players:'Show to team',both:'Control',min
  removed:'The host removed you. Type your name again if that was a mistake.',
  right:'Right! +{n}',wrongF:'Wrong −3. The odd one is marked in green',
  target:'Target',you:'You',lock:'Lock',acc:'Your accuracy',next:'Next',finish:'Finish',close:'Off by',
- K:{fs:'Type size',lh:'Line height',r:'Corner radius',pad:'Padding',hue:'Colour'},
+ K:{fs:'Type size',lh:'Line height',r:'Corner radius',pad:'Padding',hue:'Colour',ls:'Letter spacing',bw:'Border width',gap:'Gap',op:'Opacity',lt:'Grey level'},
  cause:'Why did it happen?',fix:'Best fix?',nextCase:'Next user',
  btnLbl:'Continue',chipLbl:'Design',lorem:'Good design looks easy, but there are many small decisions behind it.',
  grade:'Right answer',noPts:'No points',
@@ -430,7 +436,7 @@ const P={
  consist:['الاتساق (Consistency)','Consistency and standards'],
  flex:['المرونة في الإدخال (Flexibility)','Flexibility of input']
 };
-const R2=[{k:'fs',min:10,max:56,step:1,lo:16,hi:44,u:'px',w:2.5},{k:'lh',min:.9,max:2.4,step:.05,lo:1.1,hi:2,u:'×',w:50},{k:'r',min:0,max:48,step:1,lo:4,hi:36,u:'px',w:1.2},{k:'pad',min:0,max:44,step:1,lo:6,hi:34,u:'px',w:1.2},{k:'hue',min:0,max:359,step:1,lo:0,hi:359,u:'°',w:.4}];
+const R2=[{k:'fs',min:10,max:56,step:1,lo:16,hi:44,u:'px',w:2.5},{k:'ls',min:-2,max:12,step:.5,lo:0,hi:8,u:'px',w:3},{k:'lh',min:.9,max:2.4,step:.05,lo:1.1,hi:2,u:'×',w:50},{k:'bw',min:0,max:16,step:1,lo:1,hi:10,u:'px',w:4},{k:'r',min:0,max:48,step:1,lo:4,hi:36,u:'px',w:1.2},{k:'gap',min:0,max:60,step:1,lo:6,hi:44,u:'px',w:1.2},{k:'pad',min:0,max:44,step:1,lo:6,hi:34,u:'px',w:1.2},{k:'op',min:0,max:100,step:1,lo:20,hi:90,u:'%',w:.6},{k:'hue',min:0,max:359,step:1,lo:0,hi:359,u:'°',w:.4},{k:'lt',min:0,max:100,step:1,lo:15,hi:85,u:'%',w:.8}];
 const R1PROPS={r:['btn','card'],fs:['btn','chip','avatar','toggle'],px:['btn','chip','card'],fw:['btn','chip']};
 const KEY='ux-eye-game-v1',MEKEY='ux-eye-me',RUNKEY='ux-eye-run',TKEY='ux-screens-theme';
 const COLS=['#FF4D1A','#2F6BFF','#0E9447','#8E44EC','#E2A400','#E0387A','#0B9FB5','#6B6B73'];
@@ -459,7 +465,7 @@ const av=p=>`<span class="av" style="background:${colOf(p.id)}">${esc((p.name||'
 const chip=p=>`<span class="chip new">${av(p)}${bd(p.name)}</span>`;
 
 /* ================= state ================= */
-function fresh(){return{gid:rid(),lang:'ar',phase:'join',r:0,rEnd:0,players:[],kicked:[],cfg:{dur:[90,150,300],sound:true},at:0}}
+function fresh(){return{gid:rid(),lang:'ar',phase:'join',r:0,rEnd:0,players:[],kicked:[],cfg:{dur:[180,240,420],sound:true},at:0}}
 let S=fresh(),view='me',canHost=null,sure=null,sureT=0,lastSec=null;
 let me=null;try{const m=JSON.parse(localStorage.getItem(MEKEY)||'null');if(m&&typeof m.pid==='string')me={pid:m.pid.slice(0,40),name:str(m.name,30)}}catch(e){}
 let RUN=null;
@@ -473,7 +479,7 @@ function clean(d){
  f.r=int(d.r,0,3,0);f.rEnd=Number(d.rEnd)||0;
  f.players=d.players.slice(0,60).filter(p=>p&&typeof p.id==='string').map(p=>({id:p.id.slice(0,40),name:str(p.name,30)||'?',sc:tri(p.sc),pr:tri(p.pr),dn:tri(p.dn).map(v=>v?1:0),st:st9(p.st)}));
  f.kicked=Array.isArray(d.kicked)?d.kicked.filter(v=>typeof v==='string').slice(0,80).map(v=>v.slice(0,40)):[];
- const c=d.cfg||{};f.cfg={dur:Array.isArray(c.dur)?[0,1,2].map(i=>int(c.dur[i],15,1800,[90,150,300][i])):[90,150,300],sound:c.sound!==false};if(f.cfg.dur[2]===240)f.cfg.dur[2]=300;
+ const c=d.cfg||{};f.cfg={dur:Array.isArray(c.dur)?[0,1,2].map(i=>int(c.dur[i],15,1800,[180,240,420][i])):[180,240,420],sound:c.sound!==false};if(['90,150,300','90,150,240'].includes(f.cfg.dur.join()))f.cfg.dur=[180,240,420];
  f.at=Number(d.at)||0;
  return f;
 }
@@ -599,6 +605,11 @@ function sample(k,v){
  if(k==='lh')return `<p style="line-height:${v};font-size:13px;max-width:150px;margin:0">${esc(t('lorem'))}</p>`;
  if(k==='r')return `<span style="display:block;width:96px;height:96px;background:var(--ink);border-radius:${v}px"></span>`;
  if(k==='pad')return `<span style="display:inline-block;background:var(--acc);color:#fff;padding:${v}px;font-weight:700;border-radius:8px;line-height:1">UX</span>`;
+ if(k==='ls')return `<span style="letter-spacing:${v}px;font-size:20px;font-weight:800;line-height:1" dir="ltr">DESIGN</span>`;
+ if(k==='bw')return `<span style="display:block;width:96px;height:96px;border:${v}px solid var(--ink);border-radius:14px;box-sizing:border-box"></span>`;
+ if(k==='gap')return `<span style="display:flex;gap:${v}px" dir="ltr"><i style="display:block;width:30px;height:64px;border-radius:8px;background:var(--acc)"></i><i style="display:block;width:30px;height:64px;border-radius:8px;background:var(--ink)"></i></span>`;
+ if(k==='op')return `<span style="display:block;width:96px;height:96px;border-radius:18px;background:var(--acc);opacity:${v/100}"></span>`;
+ if(k==='lt')return `<span style="display:block;width:96px;height:96px;border-radius:18px;background:hsl(0 0% ${v}%);box-shadow:inset 0 0 0 1px rgba(127,127,127,.4)"></span>`;
  return `<span style="display:block;width:96px;height:96px;border-radius:18px;background:hsl(${v} 78% 55%)"></span>`;
 }
 function r2score(d,a,b){let df=Math.abs(a-b);if(d.k==='hue')df=Math.min(df,360-df);const acc=Math.max(0,Math.round(100-df*d.w*5));return{df,acc,p:Math.round(acc/5)}}
@@ -668,7 +679,34 @@ const CASES=[
   fixL:['نص الحالة','Status text'],fx:[['ORDER_STATUS: PENDING_DISPATCH','ORDER_STATUS: PENDING_DISPATCH'],['«المطعم بيجهّز طلبك · هيوصل خلال 25 دقيقة»','“The restaurant is preparing it · arrives in 25 min”'],['أيقونة ⏳ بس','A ⏳ icon only']],ok:1,
   before:{r:'slow',tm:'1:20',n:2,s:[{k:'status',t:'0:10',say:['PENDING DISPATCH؟ يعني إيه؟ اتلغى؟','PENDING DISPATCH? What? Cancelled?']},{k:'call',t:'0:31',say:['هكلم المطعم أتطمن.','I’ll call the restaurant to check.']}]},
   after:[null,{r:'ok',tm:'0:05',n:1,s:[{k:'status',t:'0:04',say:['بيجهّزوه، وهيوصل كمان 25 دقيقة. تمام.','They’re preparing it, 25 minutes. Fine.']}]},
-   {r:'slow',tm:'1:05',n:2,s:[{k:'status',t:'0:08',say:['ساعة رملية… لسه بيجهّزوه ولا خرج؟','An hourglass… still cooking or on its way?']},{k:'call',t:'0:40',say:['هكلمهم.','I’ll call them.']}]}]}
+   {r:'slow',tm:'1:05',n:2,s:[{k:'status',t:'0:08',say:['ساعة رملية… لسه بيجهّزوه ولا خرج؟','An hourglass… still cooking or on its way?']},{k:'call',t:'0:40',say:['هكلمهم.','I’ll call them.']}]}]},
+ {id:'cxl',who:['مازن، 34','Mazen, 34'],bio:['بيطلب وهو ماشي في الشارع، وبيدوس بإيد واحدة.','Orders while walking, tapping with one hand.'],
+  task:['اطلب الأوردر وادفع كاش.','Place the order and pay cash.'],
+  c:'errPrev',cx:['status','control','minimal'],
+  why:['«إلغاء الطلب» كان جنب «اطلب» بنفس الشكل والحجم، فإيده داست على الغلط. الأحسن نمنع الغلطة من الأول، مش نبلّغ بيها بعد ما تحصل.','“Cancel order” sat next to “Order” with the same look and size, so his thumb hit the wrong one. Better to prevent the slip than report it afterwards.'],
+  sev:2,sevWhy:['الطلب اتلغى، واضطر يعمل السلة كلها من الأول.','The order was cancelled and he had to rebuild the whole cart.'],
+  fixL:['زرار الإلغاء','The cancel button'],fx:[['جنب «اطلب» وبنفس الشكل','Next to “Order”, same style'],['«اطلب» كبير لوحده، والإلغاء لينك صغير بعيد ويسأل الأول','“Order” big on its own; cancel is a small link far away that asks first'],['رسالة «اتلغى الطلب» بعد ما يدوس','A “Order cancelled” message after the tap']],ok:1,
+  before:{r:'slow',tm:'1:34',n:4,s:[{k:'cx0',t:'0:05',say:['هدوس اطلب… استنى، اتلغى؟!','Tapping Order… wait, cancelled?!'],show:'gone'},{k:'gback',t:'0:20',say:['لأ لأ، أنا كنت عايز أطلب!','No no, I wanted to order!'],hide:'gone'},{k:'ord',t:'0:58',say:['ضفت كل حاجة من الأول… ورجعت هنا تاني.','Added everything again… and I’m back here.']},{k:'ord',t:'1:31',say:['أخيراً. بس كان هيروح عليّا.','Finally. I nearly lost it.']}]},
+  after:[null,{r:'ok',tm:'0:04',n:1,s:[{k:'ord',t:'0:03',say:['اطلب، زرار واحد كبير. اتطلب.','Order, one big button. Done.'],show:'okd'}]},
+   {r:'fail',tm:'0:15',n:1,s:[{k:'cx0',t:'0:05',say:['اتلغى برضه! الرسالة بتقولي بعد ما خلاص.','Cancelled again! The message tells me after it’s too late.'],show:'gone'}]}]},
+ {id:'fav',who:['نادين، 24','Nadine, 24'],bio:['طالبة. بتطلب من بيتزا نابولي دايماً، وأول مرة تطلب من برجر هاوس.','Student. Always orders from Napoli Pizza; first time at Burger House.'],
+  task:['ضيفي تشيز برجر للسلة.','Add a cheeseburger to the cart.'],
+  c:'consist',cx:['recog','status','match'],
+  why:['في كل الأبلكيشن الزرار الأخضر معناه «أضف». هنا نفس الزرار بقى «المفضلة»، فنادين عملت اللي اتعودت عليه. نفس الشكل لازم يعمل نفس الحاجة في كل مكان.','Everywhere else the green button means “Add”. Here the same button meant “Save”, so Nadine did what she was used to. The same look must do the same thing everywhere.'],
+  sev:1,sevWhy:['اتلخبطت وضيّعت وقت، بس ضافته في الآخر.','She got confused and lost time, but added it in the end.'],
+  fixL:['زرار الصنف','The item button'],fx:[['أخضر «♡ المفضلة» و + صغيرة','Green “♡ Save” and a small +'],['أخضر «أضف» زي باقي الأبلكيشن، و♡ صغير','Green “Add” like the rest of the app, small ♡'],['تلميح أول مرة: «اضغط + عشان تضيف»','A first-time tip: “Tap + to add”']],ok:1,
+  before:{r:'slow',tm:'1:12',n:3,s:[{k:'fv1',t:'0:06',say:['زي البيتزا… أدوس الزرار الأخضر.','Like the pizza place… tap the green button.'],show:'favT'},{k:'bcart',t:'0:24',say:['السلة فاضية؟ أنا ضفته!','Cart’s empty? I added it!'],hide:'favT',show:'bempty'},{k:'pl1',t:'1:08',say:['آه، الـ + الصغيرة دي هي الإضافة.','Oh, that tiny + is Add.'],hide:'bempty'}]},
+  after:[null,{r:'ok',tm:'0:04',n:1,s:[{k:'fv1',t:'0:03',say:['أضف، زي كل حتة. تمام.','Add, same as everywhere. Good.'],show:'addT'}]},
+   {r:'slow',tm:'0:41',n:3,s:[{k:'tipx',t:'0:04',say:['تلميح… قفلته من غير ما أقرا.','A tip… closed it without reading.'],hide:'tip'},{k:'fv1',t:'0:12',say:['اتضاف للمفضلة تاني؟!','Saved to favourites again?!'],show:'favT'},{k:'pl1',t:'0:38',hide:'favT'}]}]},
+ {id:'promo',who:['طارق، 40','Tarek, 40'],bio:['محاسب. بيقارن الأسعار ورسوم التوصيل قبل ما يطلب.','Accountant. Compares prices and delivery fees before ordering.'],
+  task:['اعرف رسوم التوصيل من برجر هاوس.','Find Burger House’s delivery fee.'],
+  c:'minimal',cx:['contrast','recog','consist'],
+  why:['الصفحة مليانة عروض وبادجات بتصرخ كلها في نفس الوقت، فالمعلومة المهمة ضاعت وسطهم. كل حاجة زيادة بتنافس الحاجة المهمة على عين المستخدم.','The page was packed with shouting offers and badges, so the key fact got lost. Every extra element competes with what matters.'],
+  sev:1,sevWhy:['لقاها في الآخر، بس بعد ما قرا كل العروض وتعب.','He found it, but only after reading every offer.'],
+  fixL:['أول الصفحة','Top of the page'],fx:[['5 عروض وبادجات','5 offers and badges'],['عرض واحد، وتحته سطر «التوصيل 20 ج · 35 دقيقة»','One offer, then a line “Delivery EGP 20 · 35 min”'],['نخلّي رسوم التوصيل حمرا وبترمش هي كمان','Make the fee red and blinking too']],ok:1,
+  before:{r:'slow',tm:'0:55',n:3,s:[{k:'pr1',t:'0:07',say:['خصم 50%… على إيه بالظبط؟','50% off… on what exactly?']},{k:'pr3',t:'0:26',say:['كل حاجة بتصرخ. فين التوصيل؟','Everything is shouting. Where’s delivery?']},{k:'fee',t:'0:52',say:['لقيتها… مكتوبة صغيرة تحت كل ده.','Found it… tiny, under all of that.']}]},
+  after:[null,{r:'ok',tm:'0:04',n:1,s:[{k:'fee',t:'0:03',say:['التوصيل 20 جنيه. واضح.','Delivery EGP 20. Clear.']}]},
+   {r:'slow',tm:'0:33',n:2,s:[{k:'pr2',t:'0:08',say:['كله بيرمش… ده عرض ولا التوصيل؟','Everything blinks… offer or fee?']},{k:'fee',t:'0:30',say:['لقيته، بس عيني تعبت.','Found it, but my eyes hurt.']}]}]}
 ];
 const aftOf=(c,v)=>v===0?c.before:c.after[v];
 function r3opts(i){const c=CASES[i],rnd=RNG(hash(S.gid+'|r3|'+i));for(let k=0;k<7;k++)rnd();
@@ -726,6 +764,32 @@ function screen(c,v){
   h=hd(A('طلبك','Your order'))+`<div class="bd"><div class="map"><i></i></div><div class="stt" data-k="status">${s}</div>
   <div class="it"><span>${A('بيتزا نابولي · 2 صنف','Napoli Pizza · 2 items')}</span><span>${A('305 ج','EGP 305')}</span></div>
   <span class="pb big ghost" data-k="call">${A('كلّم المطعم','Call the restaurant')}</span></div>`;
+ }
+ if(c.id==='cxl'){
+  h=hd(A('تأكيد الطلب','Confirm order'))+`<div class="bd"><div class="it"><span>${A('بيتزا نابولي · 2 صنف','Napoli Pizza · 2 items')}</span><span>${A('305 ج','EGP 305')}</span></div>
+  <label>${A('الدفع','Payment')}</label><div class="fld sel">◉ ${A('كاش عند الاستلام','Cash on delivery')}</div>
+  <label>${A('العنوان','Address')}</label><div class="fld">${A('15 شارع مصدق، الدقي','15 Mosadak St, Dokki')}</div>
+  ${v===1?`<span class="pb big" data-k="ord">${A('اطلب دلوقتي','Order now')}</span><span class="lnk" style="font-size:11px">${A('إلغاء الطلب','Cancel order')}</span>`
+   :`<div class="row2" style="margin-top:auto"><span class="pb" data-k="cx0">${A('إلغاء الطلب','Cancel order')}</span><span class="pb" data-k="ord">${A('اطلب دلوقتي','Order now')}</span></div>`}</div>
+  <div class="pop hid" data-s="gone"><div><b>${A('اتلغى الطلب','Order cancelled')}</b><span class="pb" data-k="gback">${A('الرئيسية','Home')}</span></div></div>
+  <div class="pop hid" data-s="okd"><div><b>${A('اتطلب ✓','Order placed ✓')}</b></div></div>`;
+ }
+ if(c.id==='fav'){
+  const I=[['تشيز برجر','Cheeseburger','140'],['دبل برجر','Double burger','185'],['بطاطس','Fries','40']];
+  h=hd(A('برجر هاوس','Burger House'),`<span class="crt" data-k="bcart">🛒</span>`)+`<div class="bd"><div class="ban0" style="background:#F3D9C9"></div>${I.map((it,i)=>`<div class="it"><div><b>${A(it[0],it[1])}</b><small>${A(it[2]+' ج','EGP '+it[2])}</small></div>${v===1?`<span style="display:flex;gap:8px;align-items:center"><span style="color:#999">♡</span><span class="ad" data-k="fv${i+1}">${A('أضف','Add')}</span></span>`:`<span style="display:flex;gap:8px;align-items:center"><span data-k="pl${i+1}" style="color:#77777E;font-weight:700">+</span><span class="ad" data-k="fv${i+1}">${A('♡ المفضلة','♡ Save')}</span></span>`}</div>`).join('')}</div>
+  <div class="toast hid" data-s="favT">${A('اتضاف للمفضلة ♡','Saved to favourites ♡')}</div>
+  <div class="toast hid" data-s="addT">${A('اتضاف للسلة ✓','Added to cart ✓')}</div>
+  <div class="sheet hid" data-s="bempty"><b>${A('السلة','Cart')}</b><span style="color:#77777E">${A('السلة فاضية','Your cart is empty')}</span></div>
+  ${v===2?`<div class="pop" data-s="tip"><div><b>${A('اضغط + عشان تضيف للسلة','Tap + to add to cart')}</b><span class="pb" data-k="tipx">${A('تمام','OK')}</span></div></div>`:''}`;
+ }
+ if(c.id==='promo'){
+  const P5=[['خصم 50%!','50% OFF!','#D23A2E'],['اطلب 2 خد 1','Buy 2 get 1','#E8890C'],['🔥 الأكثر طلباً','🔥 Bestseller','#B3261E'],['جديد!','NEW!','#7A3EC8'],['توصيل سريع ⚡','Fast ⚡','#0E7CC2']];
+  h=hd(A('برجر هاوس','Burger House'))+`<div class="bd"><div class="ban0" style="background:#F3D9C9"></div>
+  ${v===1?`<div class="pr1" data-k="pr1" style="background:#D23A2E">${A('خصم 20% على أول طلب','20% off your first order')}</div><div class="it" data-k="fee"><span>${A('التوصيل 20 ج','Delivery EGP 20')}</span><span>${A('35 دقيقة','35 min')}</span></div>`
+   :`<div class="prw">${P5.map((q,i)=>`<span class="pr1${v===2?' blk':''}" data-k="pr${i+1}" style="background:${q[2]}">${A(q[0],q[1])}</span>`).join('')}</div>
+   <small data-k="fee" style="${v===2?'color:#D23A2E;font-weight:800;font-size:12px':'color:#9A9AA0;font-size:9px'}" class="${v===2?'blk':''}">${A('توصيل 20 ج · 35 د','Delivery EGP 20 · 35 min')}</small>`}
+  <div class="it"><div><b>${A('تشيز برجر','Cheeseburger')}</b><small>${A('140 ج','EGP 140')}</small></div><span class="ad">${A('أضف','Add')}</span></div>
+  <div class="it"><div><b>${A('دبل برجر','Double burger')}</b><small>${A('185 ج','EGP 185')}</small></div><span class="ad">${A('أضف','Add')}</span></div></div>`;
  }
  return `<div class="ph"><div class="scr">${SB}${h}<i class="cur"></i><div class="bub"></div></div></div>`;
 }
