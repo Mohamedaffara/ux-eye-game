@@ -523,7 +523,7 @@ function fromPlayer(d){
 }
 (async()=>{
  let key=null;const hm=location.hash.match(/host=([a-z0-9]+)/i);
- try{if(hm){key=hm[1];localStorage.setItem(HKEY,key)}else key=localStorage.getItem(HKEY)}catch(e){key=hm?hm[1]:null}
+ try{localStorage.removeItem(HKEY);if(hm){key=hm[1];sessionStorage.setItem(HKEY,key)}else key=sessionStorage.getItem(HKEY)}catch(e){key=hm?hm[1]:null}
  if(hm)history.replaceState(null,'',location.pathname+location.search+'#split');
  try{
   const B='https://www.gstatic.com/firebasejs/10.12.2/';
@@ -533,7 +533,7 @@ function fromPlayer(d){
   const d=db.getDatabase(app);fdb={db:d,ref:db.ref,set:db.set,remove:db.remove};
   db.onValue(db.ref(d,'.info/serverTimeOffset'),x=>{OFF=Number(x.val())||0});
   canHost=false;
-  if(key){try{await db.set(db.ref(d,'eye/hosts/'+fuid),key);canHost=true}catch(e){try{localStorage.removeItem(HKEY)}catch(_){}}}
+  if(key){try{await db.set(db.ref(d,'eye/hosts/'+fuid),key);canHost=true}catch(e){try{sessionStorage.removeItem(HKEY)}catch(_){}}}
   syncOn=true;setView();render();
   db.onValue(db.ref(d,'eye/state'),x=>{const v=x.val();if(v&&typeof v==='object'){if(!Array.isArray(v.players))v.players=[];recv(v)}});
   if(canHost){const pr=db.ref(d,'eye/players');db.onChildAdded(pr,x=>recv(x.val()));db.onChildChanged(pr,x=>recv(x.val()));if(S.at)push()}
