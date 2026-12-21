@@ -152,7 +152,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .fdx{text-align:center;color:var(--mut);font-size:14px}
 .fdx b{color:var(--ink)}
 .flash{font-weight:800;text-align:center;min-height:1.5em}
-.flash.ok{color:var(--ok)}.flash.no{color:var(--no)}
+.flash.ok{color:var(--ok)}.flash.no{color:var(--no)}.flash.sk{color:var(--mut)}
+.skip1{display:flex;justify-content:center;margin-top:10px}.skip1 .b{min-height:38px;font-size:14px}
 
 /* round 2 */
 .match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -361,7 +362,7 @@ ar:{title:'عين الديزاينر',host:'الهوست',players:'اعرض لل
  lvl:'مستوى',done:'خلص ✓',pts:'نقطة',
  R:[{n:'العين الصاحية',s:'لاقي العنصر المختلف',
     r:'هتظهر عناصر من واجهات حقيقية (زرار، خانة، toggle، tag…)، واحد بس فيهم مختلف: ركن أدور، خط أكبر أو أتقل، padding، حجم، مسافة، أو لون. دوس عليه.',
-    p:['صح = من 5 لـ 15 نقطة','كل ما تجاوب أسرع، تاخد أكتر','غلط = \u2066−3\u2069','الفرق بيصغر كل مستوى']},
+    p:['صح = من 5 لـ 15 نقطة','كل ما تجاوب أسرع، تاخد أكتر','غلط = \u2066−3\u2069 · تخطّي = \u2066−1\u2069','الفرق بيصغر كل مستوى']},
    {n:'من غير مسطرة',s:'طابق المقاسات بالعين',
     r:'هتشوف «الهدف» وجنبه نسختك. حرّك السلايدر لحد ما يبقوا زي بعض بالعين، ودوس «ثبّت».',
     p:['10 تحديات','لحد 20 نقطة لكل واحد','كل ما تقرب، تاخد أكتر']},
@@ -380,7 +381,7 @@ ar:{title:'عين الديزاينر',host:'الهوست',players:'اعرض لل
  waitHost:'استنى الهوست يبدأ الجولة الأولى.',soon:'الجولة هتبدأ بعد شوية. جهّز نفسك!',
  yourRound:'نقطك في الجولة دي',yourRank:'ترتيبك',of:'من',youDone:'خلصت! استنى الباقيين.',youTime:'الوقت خلص!',
  removed:'الهوست شالك من اللعبة. اكتب اسمك تاني لو ده غلط.',
- right:'صح! \u2066+{n}\u2069',wrongF:'غلط \u2066−3\u2069، العنصر المختلف كان المتعلّم بالأخضر',
+ right:'صح! \u2066+{n}\u2069',wrongF:'غلط \u2066−3\u2069، العنصر المختلف كان المتعلّم بالأخضر',skipF:'تخطّيت \u2066−1\u2069، المختلف كان المتعلّم بالأخضر',skip1:'تخطّي السؤال (\u2066−1\u2069 نقطة)',
  target:'الهدف',you:'إنت',lock:'ثبّت',acc:'دقتك',next:'التالي',finish:'خلّص',close:'قرّبت بفرق',
  K:{fs:'حجم الخط',lh:'المسافة بين السطور',r:'الركن الدائري',pad:'الـ Padding',hue:'اللون',ls:'المسافة بين الحروف',bw:'سُمك البوردر',gap:'المسافة بين العنصرين',op:'الشفافية',lt:'درجة الرمادي'},
  cause:'ليه حصلت المشكلة؟',fix:'أحسن حل؟',nextCase:'المستخدم اللي بعده',
@@ -394,7 +395,7 @@ en:{title:"Designer's Eye",host:'Host',players:'Show to team',both:'Control',min
  lvl:'Level',done:'Done ✓',pts:'pts',
  R:[{n:'Sharp Eye',s:'Find the one that’s off',
     r:'You see real interface parts (buttons, fields, toggles, tags…). One is slightly off: a rounder corner, bigger or heavier text, padding, size, spacing or colour. Tap it.',
-    p:['Right = 5 to 15 pts','The faster you answer, the more you get','Wrong = −3','The difference shrinks every level']},
+    p:['Right = 5 to 15 pts','The faster you answer, the more you get','Wrong = −3 · Skip = −1','The difference shrinks every level']},
    {n:'No Ruler',s:'Match sizes by eye',
     r:'You see the target and your copy beside it. Move the slider until they look the same, then tap Lock.',
     p:['10 challenges','Up to 20 pts each','The closer you get, the more you score']},
@@ -413,7 +414,7 @@ en:{title:"Designer's Eye",host:'Host',players:'Show to team',both:'Control',min
  waitHost:'Wait for the host to start round 1.',soon:'The round starts in a moment. Get ready!',
  yourRound:'Your points this round',yourRank:'Your rank',of:'of',youDone:'Done! Wait for the others.',youTime:"Time's up!",
  removed:'The host removed you. Type your name again if that was a mistake.',
- right:'Right! +{n}',wrongF:'Wrong −3. The odd one is marked in green',
+ right:'Right! +{n}',wrongF:'Wrong −3. The odd one is marked in green',skipF:'Skipped −1. The odd one is marked in green',skip1:'Skip (−1 pt)',
  target:'Target',you:'You',lock:'Lock',acc:'Your accuracy',next:'Next',finish:'Finish',close:'Off by',
  K:{fs:'Type size',lh:'Line height',r:'Corner radius',pad:'Padding',hue:'Colour',ls:'Letter spacing',bw:'Border width',gap:'Gap',op:'Opacity',lt:'Grey level'},
  cause:'Why did it happen?',fix:'Best fix?',nextCase:'Next user',
@@ -898,6 +899,9 @@ const A={
   if(i===g.oi){const sec=(Date.now()-(R.t0||Date.now()))/1000;R.gain=5+Math.round(10*Math.max(0,Math.min(1,1-(sec-1.5)/8)));R.dx=[g.prop,r1val(g.prop,g.odd),r1val(g.prop,g.base)];R.sc+=R.gain;R.tms=(R.tms||0)+Math.round(sec*1000);R.t0=Date.now();R.n++;R.L++;R.att=0;R.fb='ok';beep(880,.08);saveRun();sendMe();renderMe()}
   else{R.sc=Math.max(0,R.sc-3);R.w=(R.w||0)+1;R.fb='no';R.dx=[g.prop,r1val(g.prop,g.odd),r1val(g.prop,g.base)];R.show=g.oi;R.miss=i;beep(200,.15);saveRun();sendMe();renderMe();
    setTimeout(()=>{R.show=-1;R.L++;R.att=0;R.t0=Date.now();saveRun();renderMe()},900)}},
+ skip1(){if(!playing()||S.r!==1)return;const R=RUN.r1;if(R.show>=0)return;const g=grid1(R.L,R.att);
+  R.sc=Math.max(0,R.sc-1);R.sk=(R.sk||0)+1;R.fb='sk';R.dx=[g.prop,r1val(g.prop,g.odd),r1val(g.prop,g.base)];R.show=g.oi;R.miss=-1;beep(330,.08);saveRun();sendMe();renderMe();
+  setTimeout(()=>{R.show=-1;R.L++;R.att=0;R.t0=Date.now();saveRun();renderMe()},900)},
  lock(){if(!playing()||S.r!==2)return;const R=RUN.r2;if(R.lock||R.i>=R2.length)return;const it=r2item(R.i);const v=R.v??it.st;const s=r2score(it.d,v,it.tg);
   R.lock=true;R.last=s.p;R.df=s.df;R.acc=s.acc;R.as=(R.as||0)+s.acc;R.sc+=s.p;beep(s.p>=14?880:440,.1);saveRun();sendMe();renderMe()},
  next2(){const R=RUN.r2;if(!R.lock)return;R.i++;if(R.i>=R2.length)R.fin=Date.now()-(R.ts||Date.now());R.lock=false;R.v=null;saveRun();sendMe();renderMe()},
@@ -996,7 +1000,8 @@ function renderMe(){
   const cells=Array.from({length:g.n},(_,i)=>{let c='';if(Q.show>=0){if(i===Q.show)c='was';if(i===Q.miss)c='miss'}
    return `<button class="${c}" data-a="r1" data-x="${i}" aria-label="${i+1}"><small class="tn">${i+1}</small>${item(g.type,i===g.oi?g.odd:g.base)}</button>`}).join('');
   put(el,hud+`<div class="grid g${g.n}">${cells}</div>
-   <div class="flash ${Q.fb||''}">${Q.fb==='ok'?t('right').replace('{n}',Q.gain||10):Q.fb==='no'?t('wrongF'):''}</div>${Q.fb&&Q.dx&&R1N[Q.dx[0]]?`<div class="fdx">${x(['الفرق كان في','The difference was'])} <b>${x(R1N[Q.dx[0]])}</b>: <bdi dir="ltr">${esc(Q.dx[1])}</bdi> ${x(['والباقي','vs'])} <bdi dir="ltr">${esc(Q.dx[2])}</bdi></div>`:''}`);
+   <div class="skip1"><button class="b" data-a="skip1" ${Q.show>=0?'disabled':''}>${t('skip1')}</button></div>
+   <div class="flash ${Q.fb||''}">${Q.fb==='ok'?t('right').replace('{n}',Q.gain||10):Q.fb==='no'?t('wrongF'):Q.fb==='sk'?t('skipF'):''}</div>${Q.fb&&Q.dx&&R1N[Q.dx[0]]?`<div class="fdx">${x(['الفرق كان في','The difference was'])} <b>${x(R1N[Q.dx[0]])}</b>: <bdi dir="ltr">${esc(Q.dx[1])}</bdi> ${x(['والباقي','vs'])} <bdi dir="ltr">${esc(Q.dx[2])}</bdi></div>`:''}`);
  }
  if(r===2){const Q=RUN.r2,it=r2item(Q.i),v=Q.v??it.st;
   put(el,hud+`<div class="card"><b>${Q.i+1}/${R2.length} · ${t('K')[it.d.k]}</b>
